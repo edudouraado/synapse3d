@@ -17,6 +17,7 @@ O **Synapse 3D** é uma solução de inteligência artificial para varejo farmac
 | 🏗️ Visualização 3D | Mapa interativo e tridimensional de cada loja |
 | 📊 Dashboard Centralizado | Acompanhamento de todas as 40 lojas em uma interface |
 | 📱 Alertas em Tempo Real | Notificações imediatas de eventos suspeitos |
+| 👁️ **Visão em Primeira Pessoa (NOVO)** | Visualização 3D do que cada pessoa está olhando em tempo real |
 
 ---
 
@@ -168,6 +169,98 @@ Como o sistema captura imagens de clientes, é essencial seguir a **LGPD (Lei Ge
 3. **Não armazene rostos**: O sistema detecta pessoas, não identifica indivíduos
 4. **Retenção de dados**: Defina uma política clara de exclusão de vídeos e imagens
 5. **Anonimização**: Considere desfocar rostos nas gravações armazenadas
+
+---
+
+## 👁️ Visão em Primeira Pessoa (First-Person Gaze View)
+
+### Visão Geral
+O sistema agora inclui estimação de olhar (gaze estimation) usando MediaPipe Face Mesh, permitindo visualizar **o que cada pessoa detectada está olhando** em uma vista 3D em primeira pessoa.
+
+### Como Funciona
+
+1. **Detecção Facial**: MediaPipe Face Mesh detecta 478 landmarks faciais em tempo real
+2. **Pose da Cabeça**: Resolve PnP (Perspective-n-Point) usando pontos de referência do modelo 3D da cabeça
+3. **Estimação de Íris**: Detecta centros das íris (landmarks 468-477) para precisão do olhar
+4. **Vetor de Olhar**: Combina pose da cabeça + offset da íris para calcular direção 3D do olhar
+5. **Projeção 3D**: Projeta posição e direção no espaço 3D da loja usando calibração da câmera
+
+### Componentes
+
+#### Backend (`backend/gaze_estimator.py`)
+- `GazeEstimator`: Classe principal para estimação de gaze
+- `HeadPose`: Estrutura com yaw, pitch, roll e posição 3D
+- `GazeData`: Dados completos de gaze por pessoa
+- `project_to_3d_space()`: Converte gaze 2D para coordenadas 3D da loja
+
+#### Frontend (`frontend/src/components/`)
+- `StoreMap3D.jsx`: Visualização 3D principal com marcadores de pessoas e setas de gaze
+- `FirstPersonViews.jsx`: Painel com vistas em primeira pessoa por pessoa (cards expansíveis + tela cheia)
+
+### API WebSocket
+
+Conecte em `ws://localhost:8000/ws/{camera_id}` e envie frames base64:
+
+```json
+{
+  "type": "frame",
+  "frame": "base64_encoded_jpeg"
+}
+```
+
+Recebe detecções com gaze:
+
+```json
+{
+  "type": "detections",
+  "data": {
+    "camera_id": "cam_001",
+    "detections": [{
+      "bbox": [x1, y1, x2, y2],
+      "center": [cx, cy],
+      "confidence": 0.95,
+      "class": "person",
+      "gaze": {
+        "person_id": 0,
+        "position": [x, y, z],
+        "gaze_direction": [dx, dy, dz],
+        "head_rotation": [pitch, yaw, roll],
+        "confidence": 0.9
+      }
+    }],
+    "frame_shape": [h, w],
+    "gaze_count": 1
+  }
+}
+```
+
+### Teste Local
+
+```bash
+# Instalar dependências
+pip install -r backend/requirements.txt
+
+# Testar com webcam
+python test_gaze.py
+
+# Testar com arquivo de vídeo
+python test_gaze.py caminho/para/video.mp4
+```
+
+### Requisitos Adicionais
+
+- `mediapipe>=0.10.14` (adicionado ao requirements.txt)
+- Webcam ou câmera IP com resolução mínima 640x480
+- Boa iluminação facial para detecção de íris confiável
+
+### Limitações Conhecidas
+
+| Limitação | Mitigação |
+|-----------|-----------|
+| Precisão depende de iluminação | Use câmeras com boa exposição facial |
+| Distância máxima ~5m | Posicione câmeras estrategicamente |
+| Óculos escuros bloqueiam íris | Fallback para pose da cabeça apenas |
+| Múltiplas pessoas: max 10 simultâneas | Configure `max_num_faces` no GazeEstimator |
 
 ---
 
