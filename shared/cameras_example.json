@@ -2,21 +2,79 @@
   "cameras": [
     {
       "id": "cam_001",
-      "name": "CAM 4 - Teste",
+      "name": "Entrada Principal",
       "store_id": "store_001",
-      "rtsp_url": "rtsp://suporteti:root%259893@192.168.10.111:554/cam/realmonitor?channel=4&subtype=0",
+      "rtsp_url": "rtsp://usuario:senha@192.168.1.100:554/stream1",
       "position_x": 0,
-      "position_y": 2.5,
-      "position_z": 0,
+      "position_y": 2.8,
+      "position_z": -8.5,
       "rotation_y": 0
+    },
+    {
+      "id": "cam_002",
+      "name": "Lateral Direita - Prateleiras",
+      "store_id": "store_001",
+      "rtsp_url": "rtsp://usuario:senha@192.168.1.101:554/stream1",
+      "position_x": 8.5,
+      "position_y": 2.8,
+      "position_z": 0,
+      "rotation_y": -90
+    },
+    {
+      "id": "cam_003",
+      "name": "Fundo da Loja - Caixa",
+      "store_id": "store_001",
+      "rtsp_url": "rtsp://usuario:senha@192.168.1.102:554/stream1",
+      "position_x": 0,
+      "position_y": 2.8,
+      "position_z": 8.5,
+      "rotation_y": 180
+    },
+    {
+      "id": "cam_004",
+      "name": "Lateral Esquerda - Promoções",
+      "store_id": "store_001",
+      "rtsp_url": "rtsp://usuario:senha@192.168.1.103:554/stream1",
+      "position_x": -8.5,
+      "position_y": 2.8,
+      "position_z": 0,
+      "rotation_y": 90
+    },
+    {
+      "id": "cam_005",
+      "name": "Canto Superior Esquerdo",
+      "store_id": "store_001",
+      "rtsp_url": "rtsp://usuario:senha@192.168.1.104:554/stream1",
+      "position_x": -6,
+      "position_y": 3.0,
+      "position_z": -6,
+      "rotation_y": 45
+    },
+    {
+      "id": "cam_006",
+      "name": "Canto Superior Direito",
+      "store_id": "store_001",
+      "rtsp_url": "rtsp://usuario:senha@192.168.1.105:554/stream1",
+      "position_x": 6,
+      "position_y": 3.0,
+      "position_z": -6,
+      "rotation_y": -45
     }
   ],
   "stores": [
     {
       "id": "store_001",
-      "name": "Loja Teste",
+      "name": "Farmácia Matriz - Fortaleza",
       "city": "Fortaleza",
-      "address": "Endereco de teste",
+      "address": "Av. Principal, 123 - Centro",
+      "floor_plan_url": null,
+      "model_3d_url": null
+    },
+    {
+      "id": "store_002",
+      "name": "Farmácia Filial - Caucaia",
+      "city": "Caucaia",
+      "address": "Rua das Flores, 456",
       "floor_plan_url": null,
       "model_3d_url": null
     }

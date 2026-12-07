@@ -80,3 +80,32 @@ class CustomerEvent(BaseModel):
     timestamp: datetime
     event_type: EventType
     count: int = 1
+
+
+class GazeDirection(BaseModel):
+    x: float
+    y: float
+    z: float
+
+
+class PersonGaze(BaseModel):
+    person_id: int
+    position: List[float]
+    gaze_direction: GazeDirection
+    head_rotation: List[float]
+    confidence: float
+
+
+class GazeData(BaseModel):
+    camera_id: str
+    timestamp: datetime
+    people: List[PersonGaze]
+
+
+class FirstPersonView(BaseModel):
+    person_id: int
+    camera_id: str
+    view_matrix: List[List[float]]
+    projection_matrix: List[List[float]]
+    position: List[float]
+    gaze_direction: GazeDirection
